@@ -2,7 +2,7 @@ import { PRODUCTS } from "./products";
 
 export default function ProductSuggestions({ onSelect, selectedProduct, hintIndex = -1 }) {
   return (
-    <div className="chips">
+    <div className="chips chips--products">
       {PRODUCTS.map((product, i) => {
         const selected = selectedProduct === product.name;
         const hint = hintIndex === i && !selected;

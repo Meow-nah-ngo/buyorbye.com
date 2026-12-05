@@ -899,15 +899,31 @@ button { font: inherit; cursor: pointer; }
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 600px) {
+  main {
+    min-height: calc(100dvh - 54px);
+    padding-top: 34px;
+    padding-bottom: 36px;
+    display: flex;
+    flex-direction: column;
+  }
   .logoWrap {
-    margin: 24px auto 28px;
+    margin: auto auto 24px;
+  }
+  .chips--products .chip:nth-child(n + 3) {
+    display: none;
+  }
+  .chips--small {
+    margin-bottom: auto;
   }
   .sticker {
-    right: 0;
-    top: -22px;
-    border-width: 2px;
-    box-shadow: 3px 3px 0 #000;
+    right: -8px;
+    top: -17px;
+    font-size: 9px;
+    line-height: 1.2;
+    padding: 2px 7px;
+    border-width: 1.5px;
+    box-shadow: 2px 2px 0 #000;
   }
   .ticket {
     box-shadow: 5px 5px 0 #000;
