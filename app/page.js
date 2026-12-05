@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import TopBar from "@/components/TopBar";
 import Logo from "@/components/Logo";
 import ProductSuggestions from "@/components/ProductSuggestions";
 import PurchaseForm from "@/components/PurchaseForm";
 import ReasonTags from "@/components/ReasonTags";
 import AnalysisResult from "@/components/AnalysisResult";
+import { PRODUCTS } from "@/components/products";
 
 export default function Home() {
   const [showResult, setShowResult] = useState(false);
@@ -15,6 +16,18 @@ export default function Home() {
   const [price, setPrice] = useState("");
 
   const [selectedProduct, setSelectedProduct] = useState(null);
+
+  // ตัวอย่างที่หมุนทุก 5 วิ ใช้ร่วมกันระหว่าง placeholder ใน input กับ chip ด้านบน
+  const [hintIndex, setHintIndex] = useState(0);
+  useEffect(() => {
+    const t = setInterval(
+      () => setHintIndex((i) => (i + 1) % PRODUCTS.length),
+      5000
+    );
+    return () => clearInterval(t);
+  }, []);
+  // chip จะเรืองสีชมพูเฉพาะตอนที่ช่องชื่อสินค้ายังว่าง (placeholder กำลังโชว์)
+  const hintActive = !productName;
   return (
     <>
       <TopBar />
@@ -22,7 +35,8 @@ export default function Home() {
         <Logo />
         
         <ProductSuggestions 
-          selectedProduct={selectedProduct} 
+          selectedProduct={selectedProduct}
+          hintIndex={hintActive ? hintIndex : -1}
           onSelect={(name, price) => {
             setProductName(name);
             setPrice(price);
@@ -34,6 +48,7 @@ export default function Home() {
           productName={productName}
           price={price}
           isLoading={isLoading}
+          hintIndex={hintIndex}
           onProductNameChange={(value) => {
             setProductName(value);
             if (value !== selectedProduct) {
