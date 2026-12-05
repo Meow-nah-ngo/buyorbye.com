@@ -26,7 +26,20 @@ export default function PurchaseForm({productName,price,onProductNameChange,onPr
           aria-label="ราคา"
           placeholder={productName ? "ราคา" : hint.price.toLocaleString()}
           value={price}
-          onChange={(e) => onPriceChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "-" || e.key === "e" || e.key === "E") {
+              e.preventDefault();
+            }
+            if (e.key === "ArrowDown" && (price === "" || Number(price) <= 0)) {
+              e.preventDefault();
+            }
+          }}
+          onChange={(e) => {
+            const val = e.target.value;
+            if (val === "" || Number(val) >= 0) {
+              onPriceChange(val);
+            }
+          }}
         />
       </label>
       <button
