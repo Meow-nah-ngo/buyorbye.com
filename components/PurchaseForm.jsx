@@ -45,7 +45,7 @@ export default function PurchaseForm({productName,price,onProductNameChange,onPr
       <button
         className={`bar__send ${isLoading ? "bar__send--loading" : ""}`}
         onClick={onSend}
-        disabled={isLoading || !productName.trim() || !price}
+        disabled={isLoading || !productName.trim() || !(Number(price) > 0)}
       >
         {isLoading ? (
           <div className="spinner" />

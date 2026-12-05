@@ -8,16 +8,18 @@ import ReasonTags from "@/components/ReasonTags";
 import AnalysisResult from "@/components/AnalysisResult";
 import { PRODUCTS } from "@/components/products";
 
+import { analyzePurchase } from "@/lib/api";
+
 export default function Home() {
-  const [showResult, setShowResult] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const [productName, setProductName] = useState("");
   const [price, setPrice] = useState("");
-
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [reason, setReason] = useState("จำเป็นต้องใช้");
+  const [result, setResult] = useState(null);
 
-  // ตัวอย่างที่หมุนทุก 5 วิ ใช้ร่วมกันระหว่าง placeholder ใน input กับ chip ด้านบน
   const [hintIndex, setHintIndex] = useState(0);
   useEffect(() => {
     const t = setInterval(
@@ -59,19 +61,34 @@ export default function Home() {
             setPrice(value);
             setSelectedProduct(null);
           }}
-          onSend={() => {
+          onSend={async () => {
             setIsLoading(true);
-
-            setTimeout(() => {
+            setError("");
+            setResult(null);
+            try {
+              const data = await analyzePurchase({
+                productName: productName.trim(),
+                price: Number(price),
+                reason,
+              });
+              setResult(data);
+            } catch (e) {
+              setError(e.message || "เกิดข้อผิดพลาด ลองใหม่อีกครั้ง");
+            } finally {
               setIsLoading(false);
-              setShowResult(true);
-            }, 2000);
+            }
           }}
         />
 
-        <ReasonTags />
+        <ReasonTags
+          reason={reason}
+          onReasonChange={setReason}
+        />
 
-        {showResult && <AnalysisResult />}
+        {error && (
+          <p className="formError" role="alert">{error}</p>
+        )}
+        {result && <AnalysisResult result={result} />}
       </main>
     </>
   );
