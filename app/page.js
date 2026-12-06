@@ -16,6 +16,7 @@ export default function Home() {
 
   const [productName, setProductName] = useState("");
   const [price, setPrice] = useState("");
+  const [budget, setBudget] = useState("");
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [reason, setReason] = useState("จำเป็นต้องใช้");
   const [result, setResult] = useState(null);
@@ -49,6 +50,7 @@ export default function Home() {
         <PurchaseForm
           productName={productName}
           price={price}
+          budget={budget}  
           isLoading={isLoading}
           hintIndex={hintIndex}
           onProductNameChange={(value) => {
@@ -61,6 +63,7 @@ export default function Home() {
             setPrice(value);
             setSelectedProduct(null);
           }}
+          onBudgetChange={setBudget} 
           onSend={async () => {
             setIsLoading(true);
             setError("");
@@ -69,6 +72,7 @@ export default function Home() {
               const data = await analyzePurchase({
                 productName: productName.trim(),
                 price: Number(price),
+                budget: Number(budget),
                 reason,
               });
               setResult(data);
