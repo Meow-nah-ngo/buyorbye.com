@@ -2,21 +2,39 @@
 import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, Zap } from "lucide-react";
 import RoastMsg from "./RoastMsg";
+import { fetchRoast } from "@/lib/api";
 
-export default function AnalysisResult({result}) {
+export default function AnalysisResult({result, request}) {
   const [checked, setChecked] = useState([0]);
   const [rated, setRated] = useState(false);
   const [rating, setRating] = useState(false);
-  const timer = useRef(null);
+  const [roastData, setRoastData] = useState(null);
+  const [rateError, setRateError] = useState("");
+  const attempt = useRef(0);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    const counter = attempt;
+    return () => {
+      counter.current += 1;
+    };
+  }, []);
 
-  const handleRate = () => {
+  const handleRate = async () => {
+    if (rating || rated) return;
+    const mine = ++attempt.current;
     setRating(true);
-    timer.current = setTimeout(() => {
-      setRating(false);
+    setRateError("");
+    try {
+      const data = await fetchRoast(request);
+      if (mine !== attempt.current) return;
+      setRoastData(data);
       setRated(true);
-    }, 2000);
+    } catch (e) {
+      if (mine !== attempt.current) return;
+      setRateError(e.message || "ประเมินไม่สำเร็จ ลองใหม่อีกครั้ง");
+    } finally {
+      if (mine === attempt.current) setRating(false);
+    }
   };
 
   const toggle = (i) => {
@@ -25,9 +43,11 @@ export default function AnalysisResult({result}) {
       : [...checked, i];
     setChecked(next);
     if (next.length === 0) {
-      clearTimeout(timer.current);
+      attempt.current += 1;
       setRating(false);
       setRated(false);
+      setRoastData(null);
+      setRateError("");
     }
   };
 
@@ -171,16 +191,20 @@ export default function AnalysisResult({result}) {
               <span className="rate__spinner" aria-label="กำลังประมวลผล" />
             ) : rated ? (
               <>
-                Rate your ไร้สาระ : <b>{result.score.value.toLocaleString()}</b>
+                Rate your ไร้สาระ : <b>{roastData.score.value.toLocaleString()}</b>
               </>
             ) : (
               "Rate your ไร้สาระ"
             )}
           </button>
 
+          {rateError && (
+            <p className="formError" role="alert">{rateError}</p>
+          )}
+
           {rated && (
             <RoastMsg
-              roast={result.roast}
+              roast={roastData.roast}
             />
           )}
         </div>

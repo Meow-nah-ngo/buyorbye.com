@@ -20,6 +20,7 @@ export default function Home() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [reason, setReason] = useState("จำเป็นต้องใช้");
   const [result, setResult] = useState(null);
+  const [request, setRequest] = useState(null);
 
   const [hintIndex, setHintIndex] = useState(0);
   useEffect(() => {
@@ -69,12 +70,14 @@ export default function Home() {
             setError("");
             setResult(null);
             try {
-              const data = await analyzePurchase({
+              const payload = {
                 productName: productName.trim(),
                 price: Number(price),
                 budget: Number(budget),
                 reason,
-              });
+              };
+              const data = await analyzePurchase(payload);
+              setRequest(payload);
               setResult(data);
             } catch (e) {
               setError(e.message || "เกิดข้อผิดพลาด ลองใหม่อีกครั้ง");
@@ -92,7 +95,7 @@ export default function Home() {
         {error && (
           <p className="formError" role="alert">{error}</p>
         )}
-        {result && <AnalysisResult result={result} />}
+        {result && <AnalysisResult result={result} request={request} />}
       </main>
     </>
   );
