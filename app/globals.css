@@ -300,6 +300,26 @@ button { font: inherit; cursor: pointer; }
   font: inherit;
   text-align: right;
 }
+.bar__budget {
+  margin-left: 0;  
+}
+.bar__budget::before {
+  display: none;     
+}
+.bar__budget .bar__label {
+ font-weight: 500;
+  font-size: clamp(16px, 1.5vw, 22px);
+  white-space: nowrap;
+}
+.bar__price input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.bar__price input::-webkit-outer-spin-button,
+.bar__price input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
 .bar__send {
   display: flex;
   justify-content: center;
@@ -942,5 +962,42 @@ button { font: inherit; cursor: pointer; }
   .roast {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+.formError {
+  width: min(77%, 1280px);
+  margin: 0 auto;
+  padding: 12px 18px;
+  background: var(--pink);
+  color: #fff;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  font-weight: 700;
+  font-size: clamp(14px, 1vw, 17px);
+}
+@media (max-width: 1024px) { .formError { width: min(92%, 1280px); } }
+@media (max-width: 768px)  { .formError { width: 100%; } }
+
+@media (min-width: 769px) {
+  .bar__price {
+    padding: 0 clamp(8px, 0.85vw, 12px);
+    gap: clamp(6px, 0.6vw, 9px);
+  }
+  .bar__price input,
+  .bar__budget input {
+    width: 7ch;
+    padding: 0;
+  }
+  .bar__budget {
+    margin-left: calc(-1 * clamp(3px, 0.4vw, 6px));
+  }
+}
+@media (max-width: 768px) {
+  .bar__budget input {
+    width: 100%;
+  }
+  .bar__send {
+    flex: 1 1 100%;
   }
 }

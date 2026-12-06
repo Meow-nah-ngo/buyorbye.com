@@ -3,7 +3,7 @@
 import { CornerDownLeft } from "lucide-react";
 import { PRODUCTS } from "./products";
 
-export default function PurchaseForm({productName,price,onProductNameChange,onPriceChange,onSend,isLoading,hintIndex = 0,}) {
+export default function PurchaseForm({productName, price, budget, onProductNameChange, onPriceChange, onBudgetChange, onSend, isLoading, hintIndex = 0,}) {
   const hint = PRODUCTS[hintIndex];
   const phClass = `ph-${hintIndex % 2}`;
 
@@ -42,10 +42,33 @@ export default function PurchaseForm({productName,price,onProductNameChange,onPr
           }}
         />
       </label>
+      <label className="bar__price bar__budget">
+        <span className="bar__label">งบที่ตั้งไว้</span>
+        <input
+          type="number"
+          aria-label="งบที่ตั้งไว้"
+          placeholder="10,000"
+          value={budget}
+          onKeyDown={(e) => {
+            if (e.key === "-" || e.key === "e" || e.key === "E") {
+              e.preventDefault();
+            }
+            if (e.key === "ArrowDown" && (budget === "" || Number(budget) <= 0)) {
+              e.preventDefault();
+            }
+          }}
+          onChange={(e) => {
+            const val = e.target.value;
+            if (val === "" || Number(val) >= 0) {
+              onBudgetChange(val);
+            }
+          }}
+        />
+      </label>
       <button
         className={`bar__send ${isLoading ? "bar__send--loading" : ""}`}
         onClick={onSend}
-        disabled={isLoading || !productName.trim() || !price}
+        disabled={ isLoading || !productName.trim() || !(Number(price) > 0) || !(Number(budget) > 0)}
       >
         {isLoading ? (
           <div className="spinner" />
