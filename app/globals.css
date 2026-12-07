@@ -114,6 +114,16 @@ button { font: inherit; cursor: pointer; }
   transform: rotate(9deg) scale(1.06);
 }
 
+.logoWrap h2 {
+  font-family: "Anuphan", "Space Grotesk", sans-serif;
+  font-size: clamp(13px, 1.3vw, 16px);
+  font-weight: 500;
+  color: #818181;
+  line-height: 1.4;
+  margin-top: 8px;
+  text-align: center;
+}
+
 /* ---------- chips ---------- */
 .chips {
   display: flex;

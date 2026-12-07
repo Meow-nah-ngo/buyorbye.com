@@ -3,7 +3,18 @@
 import { CornerDownLeft } from "lucide-react";
 import { PRODUCTS } from "./products";
 
-export default function PurchaseForm({productName, price, budget, onProductNameChange, onPriceChange, onBudgetChange, onSend, isLoading, hintIndex = 0,}) {
+export default function PurchaseForm({
+  productName,
+  price,
+  budget,
+  reason,
+  onProductNameChange,
+  onPriceChange,
+  onBudgetChange,
+  onSend,
+  isLoading,
+  hintIndex = 0,
+}) {
   const hint = PRODUCTS[hintIndex];
   const phClass = `ph-${hintIndex % 2}`;
 
@@ -19,7 +30,7 @@ export default function PurchaseForm({productName, price, budget, onProductNameC
         onChange={(e) => onProductNameChange(e.target.value)}
       />
       <label className="bar__price">
-        <span>฿</span>
+        <span>ราคา</span>
         <input
           className={phClass}
           type="number"
@@ -41,12 +52,13 @@ export default function PurchaseForm({productName, price, budget, onProductNameC
             }
           }}
         />
+        <span>฿</span>
       </label>
       <label className="bar__price bar__budget">
-        <span className="bar__label">งบที่ตั้งไว้</span>
+        <span className="bar__label">งบที่มี</span>
         <input
           type="number"
-          aria-label="งบที่ตั้งไว้"
+          aria-label="งบที่มี"
           placeholder="500"
           value={budget}
           onKeyDown={(e) => {
@@ -64,11 +76,19 @@ export default function PurchaseForm({productName, price, budget, onProductNameC
             }
           }}
         />
+        <span>฿</span>
       </label>
       <button
+        type="button"
         className={`bar__send ${isLoading ? "bar__send--loading" : ""}`}
         onClick={onSend}
-        disabled={ isLoading || !productName.trim() || !(Number(price) > 0) || !(Number(budget) > 0)}
+        disabled={
+          isLoading ||
+          !productName.trim() ||
+          !(Number(price) > 0) ||
+          !(Number(budget) > 0) ||
+          !reason
+        }
       >
         {isLoading ? (
           <div className="spinner" />
