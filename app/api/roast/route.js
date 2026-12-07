@@ -22,4 +22,5 @@ export async function POST(request) {
     console.error("roast failed", e);
     return Response.json({ error: "เกิดข้อผิดพลาดที่เซิร์ฟเวอร์ ลองใหม่อีกครั้ง" }, { status: 500 });
   }
+  
 }
