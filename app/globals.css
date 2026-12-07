@@ -162,22 +162,6 @@ button { font: inherit; cursor: pointer; }
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 #000;
 }
-.chip--hint {
-  color: var(--pink);
-  -webkit-text-stroke: 0.5px var(--pink);
-  border-color: var(--pink);
-  box-shadow: 2px 2px 0 var(--pink);
-  animation: hintPulse 2s ease-in-out infinite;
-}
-.chip--hint:hover {
-  animation: none;
-}
-.chip--pink { 
-  background: var(--pink); 
-  color: #fff; 
-  font-weight: 700; 
-}
-.chip--pink:hover,
 .chip--lime:hover {
   border-color: #000;
   box-shadow: 5px 5px 0 #000;
@@ -777,15 +761,6 @@ button { font: inherit; cursor: pointer; }
   }
 }
 
-@keyframes hintPulse {
-  0%, 100% {
-    box-shadow: 2px 2px 0 var(--pink);
-  }
-  50% {
-    box-shadow: 4px 4px 0 var(--pink);
-  }
-}
-
 @keyframes promptBlink {
   0%, 100% {
     opacity: 1;
@@ -858,7 +833,6 @@ button { font: inherit; cursor: pointer; }
   .chips,
   .bar,
   .bar__prompt,
-  .chip--hint,
   .ticket,
   .ticket__dot,
   .directive,
@@ -952,9 +926,6 @@ button { font: inherit; cursor: pointer; }
     box-shadow: 2px 2px 0 #000;
   }
 }
-  .chips--products .chip:nth-child(n + 3) {
-    display: none;
-  }
   .chips--small {
     margin-bottom: auto;
   }
@@ -1024,3 +995,135 @@ button { font: inherit; cursor: pointer; }
   }
 }
 
+/* ---------- form guide (steps + next hint) ---------- */
+.formGuide {
+  width: min(77%, 1280px);
+  margin: 0 auto clamp(12px, 1.25vw, 18px);
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
+}
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+}
+.steps__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 4px;
+  background: #fff;
+  border: 2px solid #000;
+  font-family: "Anuphan", "Space Grotesk", sans-serif;
+  font-size: clamp(12px, 0.9vw, 14px);
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: 0.5;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.steps__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 10px;
+}
+/* ขั้นที่ต้องทำตอนนี้ = จุดเด่นเดียวของส่วนนี้ */
+.steps__item--now {
+  opacity: 1;
+  background: var(--lime);
+  box-shadow: 2px 2px 0 #000;
+}
+.steps__item--now .steps__num { background: #000; color: var(--lime); }
+.steps__item--done { opacity: 1; }
+.steps__item--done .steps__num { background: var(--lime); }
+
+.formHint {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-family: "Anuphan", "Space Grotesk", sans-serif;
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.formHint__tag {
+  flex: none;
+  font-weight: 700;
+  color: var(--pink);
+}
+.formHint--ready .formHint__tag {
+  padding: 0 6px;
+  background: var(--lime);
+  color: #000;
+}
+
+/* ---------- labels above chips ---------- */
+.chipsLabel {
+  margin-bottom: 8px;
+  text-align: center;
+  font-family: "Anuphan", "Space Grotesk", sans-serif;
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 700;
+}
+.reasonGroup { margin-top: clamp(10px, 1vw, 14px); }
+
+/* ---------- budget usage in result ---------- */
+.budgetUse {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(14px, 1.4vw, 20px);
+  padding: clamp(12px, 1.2vw, 16px) clamp(14px, 1.25vw, 18px);
+  background: #fff;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  font-size: clamp(15px, 1.2vw, 17px);
+  font-weight: 600;
+  animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.16s backwards;
+}
+.budgetUse__text b { font-size: 1.2em; }
+.budgetUse__text small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8em;
+  font-weight: 500;
+  color: #818181;
+}
+.budgetUse__track {
+  height: 16px;
+  border: 2px solid #000;
+  background: #fff;
+  overflow: hidden;
+}
+.budgetUse__track span {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+  border-right: 2px solid #000;
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.budgetUse--over .budgetUse__track span { background: var(--pink); }
+
+@media (max-width: 1024px) {
+  .formGuide { width: min(92%, 1280px); }
+}
+@media (max-width: 768px) {
+  .formGuide { width: 100%; }
+  .formHint { flex-direction: column; align-items: center; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steps__item,
+  .budgetUse__track span { transition: none; }
+}

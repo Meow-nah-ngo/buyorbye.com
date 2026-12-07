@@ -2,8 +2,8 @@
 import { useState, useEffect } from "react";
 import TopBar from "@/components/TopBar";
 import Logo from "@/components/Logo";
-import ProductSuggestions from "@/components/ProductSuggestions";
 import PurchaseForm from "@/components/PurchaseForm";
+import FormGuide from "@/components/FormGuide";
 import ReasonTags from "@/components/ReasonTags";
 import AnalysisResult from "@/components/AnalysisResult";
 import { PRODUCTS } from "@/components/products";
@@ -16,7 +16,6 @@ export default function Home() {
   const [productName, setProductName] = useState("");
   const [price, setPrice] = useState("");
   const [budget, setBudget] = useState("");
-  const [selectedProduct, setSelectedProduct] = useState(null);
   const [reason, setReason] = useState("");
   const [result, setResult] = useState(null);
   const [request, setRequest] = useState(null);
@@ -29,20 +28,6 @@ export default function Home() {
     );
     return () => clearInterval(t);
   }, []);
-
-  const hintActive = !productName;
-
-  const handleProductSelect = (name, productPrice) => {
-    if (selectedProduct === name || !name) {
-      setProductName("");
-      setPrice("");
-      setSelectedProduct(null);
-    } else {
-      setProductName(name);
-      setPrice(productPrice);
-      setSelectedProduct(name);
-    }
-  };
 
   const handleReasonChange = (selectedReason) => {
     setReason(selectedReason);
@@ -83,29 +68,22 @@ export default function Home() {
       <main>
         <Logo />
 
-        <ProductSuggestions
-          selectedProduct={selectedProduct}
-          hintIndex={hintActive ? hintIndex : -1}
-          onSelect={handleProductSelect}
+        <FormGuide
+          productName={productName}
+          price={price}
+          budget={budget}
+          reason={reason}
         />
 
-          <PurchaseForm
+        <PurchaseForm
           productName={productName}
           price={price}
           budget={budget}
           reason={reason}
           isLoading={isLoading}
           hintIndex={hintIndex}
-          onProductNameChange={(value) => {
-            setProductName(value);
-            if (value !== selectedProduct) {
-              setSelectedProduct(null);
-            }
-          }}
-          onPriceChange={(value) => {
-            setPrice(value);
-            setSelectedProduct(null);
-          }}
+          onProductNameChange={setProductName}
+          onPriceChange={setPrice}
           onBudgetChange={setBudget}
           onSend={handleSend}
         />
