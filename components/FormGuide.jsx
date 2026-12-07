@@ -4,16 +4,16 @@ import { Check } from "lucide-react";
 const HINTS = {
   product: "พิมพ์ชื่อสินค้าที่อยากซื้อ",
   price: "ใส่ราคาสินค้า",
-  budget: "'งบสำหรับซื้อของชิ้นนี้มีเท่าไหร่ ?",
+  budget: "งบสำหรับซื้อของชิ้นนี้มีเท่าไหร่ ?",
   reason: "เลือกเหตุผลที่อยากได้ 1 ข้อ ด้านล่าง",
   ready: "ครบแล้ว กด SEND ได้เลย",
 };
 
 export default function FormGuide({ productName, price, budget, reason }) {
   const steps = [
-    { key: "product", label: "ชื่อสินค้า", done: !!productName.trim() },
+    { key: "product", label: "สิ่งที่อยากได้", done: !!productName.trim() },
     { key: "price", label: "ราคา", done: Number(price) > 0 },
-    { key: "budget", label: "เงินที่เหลือใช้", done: Number(budget) > 0 },
+    { key: "budget", label: "'งบ'ที่เหลือใช้", done: Number(budget) > 0 },
     { key: "reason", label: "เหตุผล", done: !!reason },
   ];
   const current = steps.find((s) => !s.done);

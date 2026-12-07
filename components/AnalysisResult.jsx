@@ -5,10 +5,32 @@ import RoastMsg from "./RoastMsg";
 import { fetchRoast } from "@/lib/api";
 
 const getRiskLevel = (risk) => {
-  if (risk >= 80) return { label: "CRITICAL", badgeClass: "pink" };
-  if (risk >= 50) return { label: "HAZARD", badgeClass: "pink" };
-  if (risk >= 25) return { label: "CAUTION", badgeClass: "pink" };
-  return { label: "SAFE", badgeClass: "pink" };
+  if (risk >= 80) {
+    return {
+      label: "CRITICAL",
+      badgeClass: "pink",
+      directiveClass: "directive--critical",
+    };
+  }
+  if (risk >= 50) {
+    return {
+      label: "HAZARD",
+      badgeClass: "pink",
+      directiveClass: "directive--hazard",
+    };
+  }
+  if (risk >= 25) {
+    return {
+      label: "CAUTION",
+      badgeClass: "", // พื้นเทาขอบดำ ไม่แสบตาเกินไปเมื่อเสี่ยงปานกลาง
+      directiveClass: "directive--caution",
+    };
+  }
+  return {
+    label: "SAFE",
+    badgeClass: "lime", // พื้นเขียวมะนาวเมื่อปลอดภัย
+    directiveClass: "directive--safe",
+  };
 };
 
 export default function AnalysisResult({ result, request }) {
@@ -34,7 +56,6 @@ export default function AnalysisResult({ result, request }) {
     setRating(true);
     setRateError("");
     try {
-      // ส่งรายการข้อที่ติ๊กเลือกแนบไปพร้อม request เพื่อให้ backend/AI นำไปคำนวณได้
       const selectedChecks = checked.map((idx) => result.realityChecks[idx]);
       const data = await fetchRoast({
         ...request,
@@ -58,7 +79,6 @@ export default function AnalysisResult({ result, request }) {
       : [...checked, i];
     setChecked(next);
 
-    // ทุกครั้งที่ Checkbox เปลี่ยนแปลง ให้รีเซ็ตสถานะเพื่อเปิดให้กด Rate ใหม่ได้ทันที
     attempt.current += 1;
     setRating(false);
     setRated(false);
@@ -85,11 +105,11 @@ export default function AnalysisResult({ result, request }) {
         </span>
       </header>
       <div className="barcode">
-        ||| | ||||| | ||| |||| | || ||||| || |||| | |||||
+        ||| | ||||| | ||| |||| | || ||||| || |||| | ||||| ||| | ||||| | ||| |||| | || ||||| || |||| | |||||
       </div>
 
       <div className="ticket__body">
-        <div className="directive">
+        <div className={`directive ${riskInfo.directiveClass}`}>
           <span className="directive__icon" aria-hidden="true">
             <span className="hourglass">
               <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
@@ -118,7 +138,7 @@ export default function AnalysisResult({ result, request }) {
           <span className="note__icon" aria-hidden="true">
             <ArrowUpRight size={24} strokeWidth={2.5} />
           </span>
-          ของชิ้นนี้ถูกขับเคลื่อนด้วย{" "}
+          รายการนี้ถูกขับเคลื่อนด้วย{" "}
           <b>
             “ {result.summary.reason} ”
           </b>
@@ -129,66 +149,56 @@ export default function AnalysisResult({ result, request }) {
         <div className="stats statsSection">
           <div className="stat">
             <small>
-              COST PER USE<span className="statBadge">100 ครั้ง</span>
+              <span>COST PER USE</span>
+              <span className="statBadge">100 ครั้ง</span>
             </small>
             <strong>
-              ฿ {result.stats.costPerUse}
+              <span>฿</span> {Number(result.stats.costPerUse).toLocaleString()}
             </strong>
             <hr />
             <p>ต่อครั้งที่ใช้</p>
-            <em>
-              {result.stats.costPerUseNote}
-            </em>
+            <em>{result.stats.costPerUseNote}</em>
           </div>
 
           <div className="stat">
             <small>
-              FOOD PARITY
-              <span className="statBadge">
-                ฿ 60 / มื้อ
-              </span>
+              <span>FOOD PARITY</span>
+              <span className="statBadge">฿ 60 / มื้อ</span>
             </small>
             <strong>
-              {result.stats.foodEquivalent} มื้อ
+              {Number(result.stats.foodEquivalent).toLocaleString()} <span>มื้อ</span>
             </strong>
             <hr />
             <p>เทียบกับค่าอาหาร</p>
-            <em>
-              {result.stats.foodNote}
-            </em>
+            <em>{result.stats.foodNote}</em>
           </div>
 
           <div className="stat">
             <small>
-              LABOR TIME<span className="statBadge lime">฿ 45 / ชม.</span>
+              <span>LABOR TIME</span>
+              <span className="statBadge lime">฿ 45 / ชม.</span>
             </small>
             <strong>
-              {result.stats.workHours} ชม.
+              {Number(result.stats.workHours).toLocaleString()} <span>ชม.</span>
             </strong>
             <hr />
             <p>หยาดเหงื่อ</p>
-            <em>
-              {result.stats.workNote}
-            </em>
+            <em>{result.stats.workNote}</em>
           </div>
 
           <div className="stat">
             <small>
-              REGRET RISK
+              <span>REGRET RISK</span>
               <span className={`statBadge ${riskInfo.badgeClass}`}>
                 {riskInfo.label}
               </span>
             </small>
             <strong className={riskInfo.badgeClass}>
-              {result.stats.regretRisk} %
+              {result.stats.regretRisk} <span>%</span>
             </strong>
             <hr />
-            <p className={riskInfo.badgeClass}>
-              {result.stats.regretText}
-            </p>
-            <em>
-              {result.stats.regretNote}
-            </em>
+            <p className={riskInfo.badgeClass}>{result.stats.regretText}</p>
+            <em>{result.stats.regretNote}</em>
           </div>
         </div>
 

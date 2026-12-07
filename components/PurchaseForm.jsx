@@ -24,7 +24,7 @@ export default function PurchaseForm({
       <input
         className={`bar__name ${phClass}`}
         type="text"
-        aria-label="ชื่อสินค้า"
+        aria-label="สิ่งที่อยากได้"
         placeholder={hint.name}
         value={productName}
         onChange={(e) => onProductNameChange(e.target.value)}
