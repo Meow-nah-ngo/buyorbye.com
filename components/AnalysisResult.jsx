@@ -4,7 +4,14 @@ import { ArrowUpRight, Zap } from "lucide-react";
 import RoastMsg from "./RoastMsg";
 import { fetchRoast } from "@/lib/api";
 
-export default function AnalysisResult({result, request}) {
+const getRiskLevel = (risk) => {
+  if (risk >= 80) return { label: "CRITICAL", badgeClass: "pink" };
+  if (risk >= 50) return { label: "HAZARD", badgeClass: "pink" };
+  if (risk >= 25) return { label: "CAUTION", badgeClass: "pink" };
+  return { label: "SAFE", badgeClass: "pink" };
+};
+
+export default function AnalysisResult({ result, request }) {
   const [checked, setChecked] = useState([0]);
   const [rated, setRated] = useState(false);
   const [rating, setRating] = useState(false);
@@ -18,6 +25,8 @@ export default function AnalysisResult({result, request}) {
       counter.current += 1;
     };
   }, []);
+
+  const riskInfo = getRiskLevel(result.stats.regretRisk);
 
   const handleRate = async () => {
     if (rating || rated) return;
@@ -69,7 +78,8 @@ export default function AnalysisResult({result, request}) {
           SECTOR: {result.verdict.sector}
         </span>
       </header>
-      <div className="barcode">||| | ||||| | ||| |||| | || ||||| || |||| | |||||
+      <div className="barcode">
+        ||| | ||||| | ||| |||| | || ||||| || |||| | |||||
       </div>
 
       <div className="ticket__body">
@@ -102,67 +112,78 @@ export default function AnalysisResult({result, request}) {
           <span className="note__icon" aria-hidden="true">
             <ArrowUpRight size={24} strokeWidth={2.5} />
           </span>
-            ของชิ้นนี้ถูกขับเคลื่อนด้วย 
-            <b>
-               “ {result.summary.reason} ”
-            </b>
-            <br />
-            {result.summary.description}
+          ของชิ้นนี้ถูกขับเคลื่อนด้วย{" "}
+          <b>
+            “ {result.summary.reason} ”
+          </b>
+          <br />
+          {result.summary.description}
         </div>
 
         <div className="stats statsSection">
-            <div className="stat">
-                <small>COST PER USE<span className="statBadge">100 ครั้ง</span></small>
-                <strong>
-                  ฿ {result.stats.costPerUse}
-                </strong>
-                <hr />
-                <p>ต่อครั้งที่ใช้</p>
-                <em>
-                  {result.stats.costPerUseNote}
-                </em>
-            </div>
-            <div className="stat">
-                <small>FOOD PARITY
-                  <span className="statBadge">
-                    ฿ 60 / มื้อ
-                  </span>
-                </small>
-                <strong>
-                  ข้าว {result.stats.foodEquivalent} มื้อ
-                </strong>
-                <hr />
-                <p>เทียบกับค่าอาหาร</p>
-                <em>
-                  {result.stats.foodNote}
-                </em>
-            </div>
-            <div className="stat">
-                <small>LABOR TIME<span className="statBadge lime">฿ 45 / ชม.</span></small>
-                <strong>
-                  {result.stats.workHours} ชม.
-                </strong>
-                <hr />
-                <p>หยาดเหงื่อ</p>
-                <em>
-                  {result.stats.workNote}
-                </em>
-            </div>
-            <div className="stat">
-                <small>REGRET RISK
-                  <span className="statBadge pink">HAZARD</span>
-                  </small>
-                <strong className="pink">
-                  {result.stats.regretRisk} %
-                </strong>
-                <hr />
-                <p className="pink">
-                  {result.stats.regretText}
-                </p>
-                <em>
-                  {result.stats.regretNote}
-                </em>
-            </div>
+          <div className="stat">
+            <small>
+              COST PER USE<span className="statBadge">100 ครั้ง</span>
+            </small>
+            <strong>
+              ฿ {result.stats.costPerUse}
+            </strong>
+            <hr />
+            <p>ต่อครั้งที่ใช้</p>
+            <em>
+              {result.stats.costPerUseNote}
+            </em>
+          </div>
+
+          <div className="stat">
+            <small>
+              FOOD PARITY
+              <span className="statBadge">
+                ฿ 60 / มื้อ
+              </span>
+            </small>
+            <strong>
+              {result.stats.foodEquivalent} มื้อ
+            </strong>
+            <hr />
+            <p>เทียบกับค่าอาหาร</p>
+            <em>
+              {result.stats.foodNote}
+            </em>
+          </div>
+
+          <div className="stat">
+            <small>
+              LABOR TIME<span className="statBadge lime">฿ 45 / ชม.</span>
+            </small>
+            <strong>
+              {result.stats.workHours} ชม.
+            </strong>
+            <hr />
+            <p>หยาดเหงื่อ</p>
+            <em>
+              {result.stats.workNote}
+            </em>
+          </div>
+
+          <div className="stat">
+            <small>
+              REGRET RISK
+              <span className={`statBadge ${riskInfo.badgeClass}`}>
+                {riskInfo.label}
+              </span>
+            </small>
+            <strong className={riskInfo.badgeClass}>
+              {result.stats.regretRisk} %
+            </strong>
+            <hr />
+            <p className={riskInfo.badgeClass}>
+              {result.stats.regretText}
+            </p>
+            <em>
+              {result.stats.regretNote}
+            </em>
+          </div>
         </div>
 
         <div className="check">
