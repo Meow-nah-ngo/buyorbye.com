@@ -79,7 +79,7 @@ button { font: inherit; cursor: pointer; }
 }
 .logo {
   font-family: "Prompt", "Anuphan", sans-serif;
-  font-size: clamp(32px, 8.2vw, 118px);
+  font-size: clamp(42px, 11.5vw, 118px);
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -299,6 +299,26 @@ button { font: inherit; cursor: pointer; }
   background: transparent;
   font: inherit;
   text-align: right;
+}
+.bar__budget {
+  margin-left: 0;  
+}
+.bar__budget::before {
+  display: none;     
+}
+.bar__budget .bar__label {
+ font-weight: 500;
+  font-size: clamp(16px, 1.5vw, 22px);
+  white-space: nowrap;
+}
+.bar__price input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.bar__price input::-webkit-outer-spin-button,
+.bar__price input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 .bar__send {
   display: flex;
@@ -908,8 +928,20 @@ button { font: inherit; cursor: pointer; }
     flex-direction: column;
   }
   .logoWrap {
-    margin: auto auto 24px;
+    margin: auto auto 28px;
   }
+  .logo {
+    font-size: clamp(44px, 12.8vw, 64px); 
+  .sticker {
+    right: -4px;       
+    top: -18px;
+    font-size: 11px;   
+    line-height: 1.2;
+    padding: 3px 9px;
+    border-width: 2px;
+    box-shadow: 2px 2px 0 #000;
+  }
+}
   .chips--products .chip:nth-child(n + 3) {
     display: none;
   }
@@ -944,3 +976,41 @@ button { font: inherit; cursor: pointer; }
     align-items: flex-start;
   }
 }
+
+.formError {
+  width: min(77%, 1280px);
+  margin: 0 auto;
+  padding: 12px 18px;
+  background: var(--pink);
+  color: #fff;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  font-weight: 700;
+  font-size: clamp(14px, 1vw, 17px);
+}
+@media (max-width: 1024px) { .formError { width: min(92%, 1280px); } }
+@media (max-width: 768px)  { .formError { width: 100%; } }
+
+@media (min-width: 769px) {
+  .bar__price {
+    padding: 0 clamp(8px, 0.85vw, 12px);
+    gap: clamp(6px, 0.6vw, 9px);
+  }
+  .bar__price input,
+  .bar__budget input {
+    width: 7ch;
+    padding: 0;
+  }
+  .bar__budget {
+    margin-left: calc(-1 * clamp(3px, 0.4vw, 6px));
+  }
+}
+@media (max-width: 768px) {
+  .bar__budget input {
+    width: 100%;
+  }
+  .bar__send {
+    flex: 1 1 100%;
+  }
+}
+
