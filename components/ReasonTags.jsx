@@ -14,17 +14,23 @@ export default function ReasonTags({ reason, onReasonChange }) {
   };
 
   return (
-    <div className="chips chips--small">
-      {REASONS.map((r) => (
-        <button
-          type="button"
-          key={r}
-          className={`chip ${reason === r ? "chip--lime" : ""}`}
-          onClick={() => handleSelect(r)}
-        >
-          {r}
-        </button>
-      ))}
+    <div className="reasonGroup" role="group" aria-labelledby="reasonLabel">
+      <p id="reasonLabel" className="chipsLabel">
+        ทำไมถึงอยากได้?
+      </p>
+      <div className="chips chips--small">
+        {REASONS.map((r) => (
+          <button
+            type="button"
+            key={r}
+            aria-pressed={reason === r}
+            className={`chip ${reason === r ? "chip--lime" : ""}`}
+            onClick={() => handleSelect(r)}
+          >
+            {r}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

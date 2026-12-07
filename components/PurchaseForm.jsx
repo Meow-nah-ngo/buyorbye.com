@@ -24,7 +24,7 @@ export default function PurchaseForm({
       <input
         className={`bar__name ${phClass}`}
         type="text"
-        aria-label="ชื่อสินค้า"
+        aria-label="สิ่งที่อยากได้"
         placeholder={hint.name}
         value={productName}
         onChange={(e) => onProductNameChange(e.target.value)}
@@ -58,8 +58,9 @@ export default function PurchaseForm({
         <span className="bar__label">งบที่มี</span>
         <input
           type="number"
-          aria-label="งบที่มี"
-          placeholder="500"
+          aria-label="งบที่ตั้งไว้"
+          aria-describedby="formHint"
+          placeholder="5,000"
           value={budget}
           onKeyDown={(e) => {
             if (e.key === "-" || e.key === "e" || e.key === "E") {

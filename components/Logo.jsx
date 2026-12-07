@@ -4,8 +4,8 @@ export default function Logo() {
       <h1 className="logo">
         ซื้อดีไหม<span>.COM</span>
       </h1>
-      <h2>ให้ระบบคำนวณความคุ้มค่าและดึงสติคุณ พิมพ์ตามตัวอย่างได้เลยย</h2>
-      <em className="sticker">ask our loudly</em>
+      <h2>ให้ระบบคำนวณความคุ้มค่าและดึงสติคุณ</h2>
+      <em className="sticker">ask it loudly</em>
     </div>
   );
 }
