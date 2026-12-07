@@ -573,7 +573,7 @@ button { font: inherit; cursor: pointer; }
 }
 .directive--caution,
 .directive--hazard {
-  background: #FFD600;
+  background: #FCE620;
   color: #000;
 }
 .directive--critical {
