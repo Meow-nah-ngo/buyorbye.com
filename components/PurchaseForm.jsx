@@ -47,7 +47,7 @@ export default function PurchaseForm({productName, price, budget, onProductNameC
         <input
           type="number"
           aria-label="งบที่ตั้งไว้"
-          placeholder="10,000"
+          placeholder="500"
           value={budget}
           onKeyDown={(e) => {
             if (e.key === "-" || e.key === "e" || e.key === "E") {

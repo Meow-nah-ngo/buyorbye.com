@@ -29,12 +29,18 @@ export default function AnalysisResult({ result, request }) {
   const riskInfo = getRiskLevel(result.stats.regretRisk);
 
   const handleRate = async () => {
-    if (rating || rated) return;
+    if (rating || rated || checked.length === 0) return;
     const mine = ++attempt.current;
     setRating(true);
     setRateError("");
     try {
-      const data = await fetchRoast(request);
+      // ส่งรายการข้อที่ติ๊กเลือกแนบไปพร้อม request เพื่อให้ backend/AI นำไปคำนวณได้
+      const selectedChecks = checked.map((idx) => result.realityChecks[idx]);
+      const data = await fetchRoast({
+        ...request,
+        checkedIndices: checked,
+        selectedChecks,
+      });
       if (mine !== attempt.current) return;
       setRoastData(data);
       setRated(true);
@@ -51,13 +57,13 @@ export default function AnalysisResult({ result, request }) {
       ? checked.filter((x) => x !== i)
       : [...checked, i];
     setChecked(next);
-    if (next.length === 0) {
-      attempt.current += 1;
-      setRating(false);
-      setRated(false);
-      setRoastData(null);
-      setRateError("");
-    }
+
+    // ทุกครั้งที่ Checkbox เปลี่ยนแปลง ให้รีเซ็ตสถานะเพื่อเปิดให้กด Rate ใหม่ได้ทันที
+    attempt.current += 1;
+    setRating(false);
+    setRated(false);
+    setRoastData(null);
+    setRateError("");
   };
 
   return (

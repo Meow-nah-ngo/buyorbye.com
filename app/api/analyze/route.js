@@ -13,7 +13,8 @@ export async function POST(request) {
 
   try {
     const input = validateInput(body);
-    return Response.json(service.analyze(input));
+    const result = await service.analyze(input);
+    return Response.json(result);
   } catch (e) {
     if (e instanceof ValidationError) {
       return Response.json({ error: e.message }, { status: 400 });

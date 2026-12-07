@@ -79,7 +79,7 @@ button { font: inherit; cursor: pointer; }
 }
 .logo {
   font-family: "Prompt", "Anuphan", sans-serif;
-  font-size: clamp(32px, 8.2vw, 118px);
+  font-size: clamp(42px, 11.5vw, 118px);
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -928,8 +928,20 @@ button { font: inherit; cursor: pointer; }
     flex-direction: column;
   }
   .logoWrap {
-    margin: auto auto 24px;
+    margin: auto auto 28px;
   }
+  .logo {
+    font-size: clamp(44px, 12.8vw, 64px); 
+  .sticker {
+    right: -4px;       
+    top: -18px;
+    font-size: 11px;   
+    line-height: 1.2;
+    padding: 3px 9px;
+    border-width: 2px;
+    box-shadow: 2px 2px 0 #000;
+  }
+}
   .chips--products .chip:nth-child(n + 3) {
     display: none;
   }
