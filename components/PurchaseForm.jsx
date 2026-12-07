@@ -60,7 +60,7 @@ export default function PurchaseForm({
           type="number"
           aria-label="งบที่ตั้งไว้"
           aria-describedby="formHint"
-          placeholder="เช่น 5,000"
+          placeholder="5,000"
           value={budget}
           onKeyDown={(e) => {
             if (e.key === "-" || e.key === "e" || e.key === "E") {

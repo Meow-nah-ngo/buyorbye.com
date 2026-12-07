@@ -74,7 +74,8 @@ button { font: inherit; cursor: pointer; }
   position: relative;
   width: fit-content;
   max-width: 100%;
-  margin: clamp(80px, 28vh, 260px) auto clamp(16px, 2.2vw, 32px);
+  margin: clamp(60px, 18vh, 180px) auto clamp(16px, 2.2vw, 32px);
+  text-align: center;
   animation: logoPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
 }
 .logo {
@@ -910,22 +911,46 @@ button { font: inherit; cursor: pointer; }
     padding-bottom: 36px;
     display: flex;
     flex-direction: column;
+    align-items: center;
   }
-  .logoWrap {
+.logoWrap {
     margin: auto auto 28px;
+    text-align: center;
   }
   .logo {
-    font-size: clamp(44px, 12.8vw, 64px); 
+    font-size: clamp(44px, 12.8vw, 64px);
+  } /* <-- เติมปีกกาปิดตรงนี้ที่หายไป */
+
   .sticker {
-    right: -4px;       
+    right: -4px;
     top: -18px;
-    font-size: 11px;   
+    font-size: 11px;
     line-height: 1.2;
     padding: 3px 9px;
     border-width: 2px;
     box-shadow: 2px 2px 0 #000;
   }
-}
+  .chips--small {
+    margin-bottom: auto;
+  }
+  .ticket {
+    box-shadow: 5px 5px 0 #000;
+  }
+  .ticket__id {
+    margin-left: 0;
+  }
+  .directive,
+  .note {
+    border-width: 3px;
+    box-shadow: 4px 4px 0 #000;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .roast {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .chips--small {
     margin-bottom: auto;
   }
@@ -1121,7 +1146,12 @@ button { font: inherit; cursor: pointer; }
 }
 @media (max-width: 768px) {
   .formGuide { width: 100%; }
-  .formHint { flex-direction: column; align-items: center; gap: 4px; }
+  .formHint {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .steps__item,
